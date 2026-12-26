@@ -1,0 +1,6 @@
+{
+  "name": "Horizon Scolaire — الأفق المدرسي",
+  "description": "Plateforme bilingue (français et arabe) de gestion scolaire : suivi des notes, absences, bulletins, paiements de scolarité par Mobile Money et carte bancaire, alertes SMS/email, portails parents et enseignants, emplois du temps, notes de service et calcul automatique des salaires.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

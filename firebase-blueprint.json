@@ -1,0 +1,375 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and assigned RBAC role",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "minLength": 3, "maxLength": 180 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "teacher", "parent"] },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "language": { "type": "string", "enum": ["fr", "ar"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "language", "createdAt", "updatedAt"]
+    },
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "School identity, currency, and academic year settings",
+      "type": "object",
+      "properties": {
+        "schoolNameFr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "schoolNameAr": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "currency": { "type": "string", "enum": ["XOF", "MAD", "DZD", "TND", "EUR"] },
+        "addressFr": { "type": "string", "maxLength": 240 },
+        "addressAr": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "maxLength": 180 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolNameFr", "schoolNameAr", "academicYear", "currency", "updatedBy", "updatedAt"]
+    },
+    "SchoolClass": {
+      "title": "SchoolClass",
+      "description": "Class or grade level group",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "level": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "section": { "type": "string", "maxLength": 40 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "capacity": { "type": "number" },
+        "homeroomTeacherId": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "level", "academicYear", "capacity", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Enrolled student record linked to class and parent email",
+      "type": "object",
+      "properties": {
+        "matricule": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "firstName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lastName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "arabicName": { "type": "string", "maxLength": 120 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["M", "F"] },
+        "parentName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "parentEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "annualTuition": { "type": "number" },
+        "enrollmentStatus": { "type": "string", "enum": ["active", "inactive", "graduated"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["matricule", "firstName", "lastName", "classId", "className", "gender", "parentName", "parentEmail", "annualTuition", "enrollmentStatus", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Grade": {
+      "title": "Grade",
+      "description": "Student evaluation grade for a subject and term",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "term": { "type": "string", "enum": ["T1", "T2", "T3"] },
+        "evalType": { "type": "string", "enum": ["devoir", "examen", "oral", "tp"] },
+        "score": { "type": "number" },
+        "maxScore": { "type": "number" },
+        "coefficient": { "type": "number" },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "teacherId": { "type": "string", "maxLength": 128 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "parentEmail": { "type": "string", "maxLength": 180 },
+        "comment": { "type": "string", "maxLength": 300 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "classId", "subject", "term", "evalType", "score", "maxScore", "coefficient", "date", "parentEmail", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Student absence or tardy log entry",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "maxLength": 60 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "period": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["absent", "late", "excused"] },
+        "reason": { "type": "string", "maxLength": 300 },
+        "parentEmail": { "type": "string", "maxLength": 180 },
+        "parentPhone": { "type": "string", "maxLength": 40 },
+        "alertSent": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "classId", "date", "status", "parentEmail", "alertSent", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Student tuition invoice payable online",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "classId": { "type": "string", "maxLength": 128 },
+        "parentEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "label": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "term": { "type": "string", "enum": ["INS", "T1", "T2", "T3", "OTHER"] },
+        "amount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "dueDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "status": { "type": "string", "enum": ["unpaid", "partial", "paid", "overdue"] },
+        "currency": { "type": "string", "enum": ["XOF", "MAD", "DZD", "TND", "EUR"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "parentEmail", "label", "term", "amount", "paidAmount", "dueDate", "status", "currency", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Recorded online tuition payment receipt (Mobile Money or masked card)",
+      "type": "object",
+      "properties": {
+        "reference": { "type": "string", "minLength": 4, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "parentEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "payerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["XOF", "MAD", "DZD", "TND", "EUR"] },
+        "method": { "type": "string", "enum": ["mobile_money", "card", "cash", "transfer"] },
+        "provider": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "maskedDetail": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "status": { "type": "string", "enum": ["completed", "pending", "failed"] },
+        "paidAt": { "type": "string", "minLength": 8, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reference", "invoiceId", "studentId", "studentName", "parentEmail", "payerUid", "amount", "currency", "method", "provider", "maskedDetail", "status", "paidAt", "createdAt"]
+    },
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Teacher record with hourly rate and contract metadata",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "arabicName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "contractType": { "type": "string", "enum": ["permanent", "vacataire"] },
+        "hourlyRate": { "type": "number" },
+        "monthlyBaseHours": { "type": "number" },
+        "status": { "type": "string", "enum": ["active", "leave", "inactive"] },
+        "userUid": { "type": "string", "maxLength": 128 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "subject", "contractType", "hourlyRate", "monthlyBaseHours", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ScheduleSlot": {
+      "title": "ScheduleSlot",
+      "description": "Weekly timetable entry assigning a teacher, class, subject, and room",
+      "type": "object",
+      "properties": {
+        "dayOfWeek": { "type": "number" },
+        "startTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "endTime": { "type": "string", "minLength": 4, "maxLength": 10 },
+        "durationHours": { "type": "number" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subject": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "room": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dayOfWeek", "startTime", "endTime", "durationHours", "classId", "className", "subject", "teacherId", "teacherName", "createdBy", "createdAt", "updatedAt"]
+    },
+    "WorkLog": {
+      "title": "WorkLog",
+      "description": "Logged teaching hours used for automatic monthly salary computation",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "teacherEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "month": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "hours": { "type": "number" },
+        "type": { "type": "string", "enum": ["cours", "td", "surveillance", "conseil", "heures_sup"] },
+        "className": { "type": "string", "maxLength": 60 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "notes": { "type": "string", "maxLength": 240 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "teacherName", "teacherEmail", "date", "month", "hours", "type", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Payroll": {
+      "title": "Payroll",
+      "description": "Monthly automatically calculated teacher salary slip",
+      "type": "object",
+      "properties": {
+        "teacherId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teacherName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "teacherEmail": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "month": { "type": "string", "minLength": 7, "maxLength": 7, "pattern": "^[0-9]{4}-[0-9]{2}$" },
+        "regularHours": { "type": "number" },
+        "extraHours": { "type": "number" },
+        "hourlyRate": { "type": "number" },
+        "bonus": { "type": "number" },
+        "deductions": { "type": "number" },
+        "grossAmount": { "type": "number" },
+        "netAmount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["XOF", "MAD", "DZD", "TND", "EUR"] },
+        "status": { "type": "string", "enum": ["draft", "approved", "paid"] },
+        "generatedAt": { "type": "string", "maxLength": 40 },
+        "paidAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teacherId", "teacherName", "teacherEmail", "month", "regularHours", "extraHours", "hourlyRate", "bonus", "deductions", "grossAmount", "netAmount", "currency", "status", "generatedAt", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Memo": {
+      "title": "Memo",
+      "description": "Internal service note / circular addressed to teachers",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "content": { "type": "string", "minLength": 2, "maxLength": 3000 },
+        "priority": { "type": "string", "enum": ["normal", "urgent"] },
+        "audience": { "type": "string", "enum": ["all_teachers", "specific"] },
+        "targetTeacherId": { "type": "string", "maxLength": 128 },
+        "publishedBy": { "type": "string", "maxLength": 120 },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "acknowledgedBy": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "priority", "audience", "publishedBy", "publishedAt", "acknowledgedBy", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Dispatched SMS or Email alert log",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["sms", "email", "both"] },
+        "category": { "type": "string", "enum": ["absence", "grade", "tuition", "payment", "memo", "general"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1200 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientEmail": { "type": "string", "maxLength": 180 },
+        "recipientPhone": { "type": "string", "maxLength": 40 },
+        "targetType": { "type": "string", "enum": ["parent", "teacher", "class", "all_parents", "all_teachers"] },
+        "status": { "type": "string", "enum": ["queued", "sent", "logged"] },
+        "sentBy": { "type": "string", "maxLength": 120 },
+        "sentByUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "category", "title", "message", "recipientName", "targetType", "status", "sentBy", "sentByUid", "createdAt", "updatedAt"]
+    },
+    "MetaSeedState": {
+      "title": "MetaSeedState",
+      "description": "Tracks one-time sample data seeding state",
+      "type": "object",
+      "properties": {
+        "seeded": { "type": "boolean" },
+        "seededBy": { "type": "string", "maxLength": 128 },
+        "seededAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["seeded", "seededBy", "seededAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and RBAC role assignments"
+    },
+    "/schoolConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SchoolConfig" },
+      "description": "Global school configuration document"
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/SchoolClass" },
+      "description": "Academic classes"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Enrolled students"
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/Grade" },
+      "description": "Student grades by subject and term"
+    },
+    "/attendance/{attendanceId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Student absences and tardies"
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Student tuition invoices"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Online tuition payment receipts"
+    },
+    "/teachers/{teacherId}": {
+      "schema": { "$ref": "#/entities/Teacher" },
+      "description": "Teacher profiles and hourly rates"
+    },
+    "/schedules/{slotId}": {
+      "schema": { "$ref": "#/entities/ScheduleSlot" },
+      "description": "Weekly timetable slots"
+    },
+    "/workLogs/{logId}": {
+      "schema": { "$ref": "#/entities/WorkLog" },
+      "description": "Teacher work hours logged for payroll"
+    },
+    "/payrolls/{payrollId}": {
+      "schema": { "$ref": "#/entities/Payroll" },
+      "description": "Automatically calculated monthly teacher payslips"
+    },
+    "/memos/{memoId}": {
+      "schema": { "$ref": "#/entities/Memo" },
+      "description": "Internal service memos for teachers"
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "SMS and Email alert dispatch log"
+    },
+    "/meta/{metaId}": {
+      "schema": { "$ref": "#/entities/MetaSeedState" },
+      "description": "Internal metadata sentinel documents"
+    }
+  }
+}

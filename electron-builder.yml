@@ -1,0 +1,30 @@
+appId: com.khamildesign.gesecole
+productName: GesEcole
+directories:
+  output: release
+  buildResources: assets
+files:
+  - dist/**/*
+  - electron/**/*
+  - assets/icon.ico
+  - package.json
+  - '!**/*.map'
+win:
+  icon: assets/icon.ico
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: GesEcole-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: GesEcole
+  deleteAppDataOnUninstall: false
+publish:
+  - provider: github
+    owner: Khamil-design
+    repo: GesEcole
